@@ -1,0 +1,124 @@
+
+import webbrowser
+import tempfile
+import os
+
+html = """
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Ragazza&display=swap" rel="stylesheet">
+<title>A Apology for my mistake 💗</title>
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 40px 16px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0ec,
+        #e8d5ff
+    );
+
+    text-align: center;
+}
+
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    max-width: 400px;
+    margin: 20px;
+    box-shadow: 0 10px 35px #d69bb8;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+h1 { color: #e75480; }
+
+p {
+    color: #666;
+    line-height: 1.8;
+}
+
+button {
+    background: #ff75a8;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+    <div class="heart">🤎</div>
+
+    <h2>I'm Sorry...</h1>
+
+    <p>
+       Konjam days ah namakula iruntha antha relationshipp vanthu neriya fights face panitu irukuu.. But it is always you and me vs the fight, not you vs me, APDI NENACHU INTHA PARA VA PADII!
+    </p>
+
+    <button onclick="showMessage()">
+        Itha click pannuuuuu
+    </button>
+
+    <div id="message">
+        <p>
+        HELLO CHOTU DON, IM soo sorrryyyyyyy! Please forgive me, i know mistake is on my side, i never wanted to hurt youu.... i treid my best to not to hurt you but at the end of the day u r getting hurt unwantedly by me. im sooo sorrrrYY
+
+        <p>
+        I know mudinjathu mudinjichu but enna panna mudiyum.. aluthuten realize uhm paniteeeeen.. sooo sorrrrrryy!!! One last chance kudu ini na solren enakena prechana nu...
+        </p>
+
+        <p>
+         Ellamey maranthu enta sirichi pesu nu laam na solala, sanda potuu solve panalam, apde vita avlotha apde poidum athu vena namakkkuu.!!! 
+        </p>
+
+        <h3 style="color:#964B00">
+        Unakey theriyum la na oru matttiiiiii nu, olunga sonaley again solla theiryaatha NONVERBAL NU.. GIVE UP PANIDAATHA EN MELA PLEEEEEEEEEEEEEEEEEEEEEE;)
+        </h3>
+
+        <p> — From YOUR Monkeyyy majaaaaaaaaaa<3 Intha misunderstading ah win pana vida vena pleeeaseeeeeee.</p>
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+}
+</script>
+</body>
+</html>
+"""
+
+path = os.path.join(tempfile.gettempdir(), "my_apology.html")
+
+with open(path, "w", encoding="utf-8") as file:
+    file.write(html)
+
+webbrowser.open("file://" + path)
